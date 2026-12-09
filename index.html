@@ -1,9 +1,170 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5 à 7 - Cocktails</title><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<div class="k">Bar à la maison · Home bar</div>
-<h1>5 à 7 - Cocktails</h1>
-<p class="soft">Plus de 400 cocktails, selon ce que vous avez dans votre bar.<br>Over 400 cocktails, based on what's in your bar.</p>
-<nav><a href="support.html">Assistance · Support</a><a href="privacy.html">Confidentialité · Privacy</a></nav>
-<p class="soft">Consommer avec modération. · Please drink responsibly.</p>
-</main></body></html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="5 à 7 : plus de 400 cocktails selon ce que vous avez dans votre bar. iPhone et Apple TV.">
+<link rel="icon" href="icon.png">
+<title>5 à 7 Cocktails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#120e0a; --bg2:#1b1510; --fg:#f1e8d8; --soft:#b5a78f; --brass:#c9a45c; --brass-d:#8a6a2c; --line:#3a3027; --card:#f4ecdc; --ink:#2a2118;
+  color-scheme:dark;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.55 var(--serif)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--brass)}
+.k{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font:500 20px var(--serif);text-decoration:none;color:var(--fg)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--soft);font:600 12px var(--sans);letter-spacing:.1em;padding:7px 13px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--brass);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;text-align:center;padding-block:56px 40px;
+  background:radial-gradient(ellipse 60% 55% at 50% 35%,rgba(201,164,92,.18),transparent 70%)}
+.label{display:inline-block;background:var(--card);color:var(--ink);padding:26px 40px 22px;border:1px solid #d8c9ab;
+  box-shadow:0 0 0 6px var(--card),0 0 0 7px #cdbb98,0 30px 60px rgba(0,0,0,.5);max-width:100%}
+.label .k{color:var(--brass-d)}
+.label h1{font:400 clamp(54px,11vw,96px)/1 var(--serif);margin:.15em 0 .05em;letter-spacing:-.01em}
+.label .rule{width:60px;height:1px;background:var(--brass-d);margin:10px auto}
+.label p{font-style:italic;margin:0;color:#5a4c3a}
+.tag{font:italic 400 clamp(22px,3.4vw,30px)/1.3 var(--serif);max-width:640px;margin:40px auto 26px;text-wrap:balance}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);text-decoration:none;
+  font:600 15px var(--sans);padding:13px 22px;border-radius:12px}
+.cta svg{width:20px;height:20px}
+.cta-note{display:block;margin-top:12px;font:500 13px var(--sans);color:var(--soft)}
+
+/* screenshots */
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:18px;overflow-x:auto;
+  padding-block:30px 10px;scroll-snap-type:x mandatory}
+.shots img{width:100%;border-radius:22px;scroll-snap-align:center;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px;padding-block:60px;border-top:1px solid var(--line);margin-top:50px}
+.feat h3{font:500 26px/1.2 var(--serif);margin:.4em 0 .2em}
+.feat p{margin:0;color:var(--soft)}
+.num{font:italic 400 40px/1 var(--serif);color:var(--brass)}
+
+/* tv */
+.tv{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;padding-block:60px;border-top:1px solid var(--line)}
+.tv > *{min-width:0}
+.tv h2{font:400 clamp(32px,5vw,46px)/1.1 var(--serif);margin:.3em 0 .3em;text-wrap:balance}
+.tv p{color:var(--soft)}
+.tv video{width:100%;border-radius:10px;border:8px solid #050403;box-shadow:0 30px 60px rgba(0,0,0,.6);display:block}
+@media (max-width:760px){.tv{grid-template-columns:1fr}}
+
+/* price */
+.price{text-align:center;padding-block:60px;border-top:1px solid var(--line)}
+.price h2{font:400 36px var(--serif);margin:.3em 0}
+.price .row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.box{border:1px solid var(--line);border-radius:14px;padding:22px 26px;min-width:0;width:300px;max-width:100%;text-align:left;background:var(--bg2)}
+.box b{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.box .p{font:400 34px var(--serif);margin:.2em 0}
+.box ul{margin:0;padding-left:18px;color:var(--soft);font-size:17px}
+
+footer{border-top:1px solid var(--line);padding-block:30px 50px;text-align:center;font:500 13px/1.8 var(--sans);color:var(--soft)}
+footer nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:10px}
+footer .mod{font:italic 400 16px var(--serif)}
+[data-l]{display:none}
+html[lang=fr] [data-l=fr], html[lang=en] [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.png" alt="">5 à 7</a>
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-set="fr" aria-pressed="true">FR</button><button data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="label">
+      <div class="k">Cocktails · Bar à la maison</div>
+      <h1>5 à 7</h1>
+      <div class="rule"></div>
+      <p data-l="fr">400 recettes · Canada · 2026</p>
+      <p data-l="en">400 recipes · Canada · 2026</p>
+    </div>
+    <p class="tag" data-l="fr">Cochez les bouteilles de votre bar.<br>L'app vous dit ce que vous pouvez servir ce soir.</p>
+    <p class="tag" data-l="en">Tick the bottles in your bar.<br>The app tells you what you can serve tonight.</p>
+    <span class="cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9-1.7 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8s2.1-1.2 2.9-2.4c.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-1-2.3-3.8zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+      <span data-l="fr">Bientôt sur l'App Store · 11 décembre</span><span data-l="en">Coming to the App Store · December 11</span>
+    </span>
+    <span class="cta-note" data-l="fr">Gratuit · iPhone et Apple TV</span>
+    <span class="cta-note" data-l="en">Free · iPhone and Apple TV</span>
+  </section>
+
+  <div class="shots" data-l="fr">
+    <img src="shots/fr-CA-0.jpg" alt="Une recette présentée comme une étiquette"><img src="shots/fr-CA-1.jpg" alt="Mon bar"><img src="shots/fr-CA-2.jpg" alt="Pas à pas"><img src="shots/fr-CA-3.jpg" alt="Votre bar sur la TV">
+  </div>
+  <div class="shots" data-l="en">
+    <img src="shots/en-CA-0.jpg" alt="A recipe shown as a label"><img src="shots/en-CA-1.jpg" alt="My bar"><img src="shots/en-CA-2.jpg" alt="Step by step"><img src="shots/en-CA-3.jpg" alt="Your bar on the TV">
+  </div>
+
+  <section class="feat">
+    <div><div class="num">i.</div>
+      <h3 data-l="fr">Selon votre bar</h3><h3 data-l="en">Based on your bar</h3>
+      <p data-l="fr">Les grands classiques et des mocktails. Des substituts quand il manque une bouteille.</p>
+      <p data-l="en">The great classics and mocktails. Substitutes when a bottle is missing.</p></div>
+    <div><div class="num">ii.</div>
+      <h3 data-l="fr">Pas à pas, à la voix</h3><h3 data-l="en">Step by step, by voice</h3>
+      <p data-l="fr">Dites « suivant » les mains pleines. Le chrono du shaker compte pour vous.</p>
+      <p data-l="en">Say "next" with your hands full. The shaker timer counts for you.</p></div>
+    <div><div class="num">iii.</div>
+      <h3 data-l="fr">Votre version</h3><h3 data-l="en">Your version</h3>
+      <p data-l="fr">Ajustez une recette à votre goût ou créez la vôtre, avec son étiquette.</p>
+      <p data-l="en">Tweak a recipe to your taste or create your own, with its label.</p></div>
+  </section>
+
+  <section class="tv">
+    <div>
+      <div class="k">Mode Party · Apple TV</div>
+      <h2 data-l="fr">Votre bar s'affiche sur la télé</h2><h2 data-l="en">Your bar, on the big screen</h2>
+      <p data-l="fr">Vos invités feuillettent la carte et commandent avec la télécommande. Vous recevez la commande sur l'iPhone. Ambiances de Noël, d'anniversaire, drapeaux qui flottent…</p>
+      <p data-l="en">Guests browse the menu and order with the remote. The order lands on your iPhone. Christmas, birthday and flag themes…</p>
+    </div>
+    <video src="tv.mp4" autoplay muted loop playsinline></video>
+  </section>
+
+  <section class="price">
+    <div class="k" data-l="fr">Prix</div><div class="k" data-l="en">Price</div>
+    <h2 data-l="fr">Essayez gratuitement</h2><h2 data-l="en">Try it free</h2>
+    <div class="row">
+      <div class="box"><b data-l="fr">Gratuit</b><b data-l="en">Free</b><div class="p">0 $</div>
+        <ul data-l="fr"><li>Les classiques IBA et les mocktails</li><li>Mon bar, pas à pas, favoris</li></ul>
+        <ul data-l="en"><li>IBA classics and mocktails</li><li>My bar, step by step, favourites</li></ul></div>
+      <div class="box"><b>Premium</b><div class="p">6,99 $</div>
+        <ul data-l="fr"><li>Les 400 recettes, substituts, Ma version, créations</li><li>Mode Party sur l'Apple TV</li><li>Un seul achat, partage familial</li></ul>
+        <ul data-l="en"><li>All 400 recipes, substitutes, My version, creations</li><li>Party mode on Apple TV</li><li>One purchase, Family Sharing</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <nav><a href="support.html" data-l="fr">Assistance</a><a href="support.html" data-l="en">Support</a><a href="privacy.html" data-l="fr">Confidentialité</a><a href="privacy.html" data-l="en">Privacy</a><span>sdemers.apps@hotmail.com</span></nav>
+    <div class="mod" data-l="fr">Consommer avec modération.</div><div class="mod" data-l="en">Please drink responsibly.</div>
+  </footer>
+</div>
+<script>
+(function(){
+  var h=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){h.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en'));
+  btns.forEach(function(b){b.onclick=function(){set(b.dataset.set)}});
+})();
+</script>
+</body>
+</html>
