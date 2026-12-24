@@ -10,3 +10,11 @@ h2{font-weight:400;font-size:26px;margin:2em 0 .4em;padding-top:1em;border-top:1
 a{color:var(--brass)}
 nav{display:flex;flex-wrap:wrap;gap:18px;margin:28px 0;font:14px -apple-system,Helvetica,sans-serif}
 li{margin:.45em 0}
+.lang{display:flex;width:max-content;max-width:100%;margin:0 0 36px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--soft);font:600 13px -apple-system,Helvetica,Arial,sans-serif;padding:8px 13px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--brass);color:var(--bg)}
+.one[lang=fr] [data-l]:not([data-l=fr]),
+.one[lang=en] [data-l]:not([data-l=en]),
+.one[lang=es] [data-l]:not([data-l=es]),
+.one[lang=pt-BR] [data-l]:not([data-l=pt-BR]),
+.one[lang=pt-PT] [data-l]:not([data-l=pt-PT]){display:none}
